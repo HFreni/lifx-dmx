@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lifx-dmx · sACN bridge</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>lifx-dmx</h1>
+    <div class="meta">
+      <span id="lifx-rate" class="pill pill-idle">0 pkt/s</span>
+      <span id="sacn-status" class="pill pill-idle">sACN idle</span>
+      <span id="bulb-count" class="pill">0 bulbs</span>
+      <span id="ws-status" class="pill pill-idle">disconnected</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>Patches</h2>
+        <div class="actions">
+          <button id="btn-add-patch">+ Add patch</button>
+          <button id="btn-save-patches" class="primary">Save</button>
+        </div>
+      </div>
+      <div class="patch-grid">
+        <div class="patch-grid-head">
+          <span>On</span>
+          <span>Bulb</span>
+          <span>Universe</span>
+          <span>Address</span>
+          <span>Mode</span>
+          <span>Preview</span>
+          <span>Label</span>
+          <span title="Hold-through-blackout: ignore brief drops to dark for this many ms (0 to disable)">Hold ms</span>
+          <span></span>
+        </div>
+        <div id="patch-rows"></div>
+      </div>
+      <p class="hint">DMX values are 1-indexed (channel 1 = first slot in the universe). 16-bit modes use HI then LO bytes.</p>
+    </section>
+
+    <div class="row">
+      <section class="card">
+        <div class="card-head"><h2>Discovered bulbs</h2><button id="btn-refresh-bulbs">Refresh</button></div>
+        <div id="bulbs-list" class="bulb-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>sACN universes</h2></div>
+        <div id="universe-list" class="universe-list"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Philips Hue bridges</h2>
+        <div class="actions">
+          <button id="btn-discover-hue">Discover</button>
+        </div>
+      </div>
+      <div id="hue-bridges"></div>
+      <div id="hue-discovered"></div>
+      <details>
+        <summary>Pair manually by IP</summary>
+        <div class="pair-form">
+          <input id="hue-ip" placeholder="Bridge IP (e.g. 192.168.1.42)" />
+          <button id="btn-pair-hue" class="primary">Press link button, then pair</button>
+        </div>
+      </details>
+      <div id="hue-pair-msg" class="msg"></div>
+    </section>
+
+    <section class="card collapsible">
+      <details open>
+        <summary><h2 style="display:inline">Inspector — live HSBK changes</h2></summary>
+        <p class="hint">Every visible color change the patcher computes is logged here with its source channel values. If you see entries pour in during a "flash", read off the HSBK values to see what's actually being sent. Newest at top.</p>
+        <div id="event-log" class="event-log"></div>
+      </details>
+    </section>
+
+    <section class="card collapsible">
+      <details>
+        <summary><h2 style="display:inline">DMX monitor</h2></summary>
+        <div id="dmx-monitor"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

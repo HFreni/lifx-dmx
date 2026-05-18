@@ -1,0 +1,62 @@
+{
+  "name": "lifx-dmx",
+  "version": "0.1.0",
+  "description": "sACN (E1.31) to LIFX + Philips Hue LAN bridge with web patching",
+  "main": "src/server.js",
+  "bin": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "build:mac": "pkg . --targets node20-macos-arm64 --out-path dist",
+    "build:mac-x64": "pkg . --targets node20-macos-x64 --out-path dist"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Harrison Freni",
+  "license": "MIT",
+  "homepage": "https://github.com/hfreni/lifx-dmx",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hfreni/lifx-dmx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hfreni/lifx-dmx/issues"
+  },
+  "keywords": [
+    "sacn",
+    "e1.31",
+    "dmx",
+    "lifx",
+    "hue",
+    "philips-hue",
+    "lighting",
+    "stage-lighting",
+    "art-net",
+    "smart-lights"
+  ],
+  "files": [
+    "src/",
+    "public/",
+    "LICENSE",
+    "README.md"
+  ],
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "node_modules/node-hue-api/**/*"
+    ],
+    "scripts": [
+      "src/**/*.js"
+    ]
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-hue-api": "^5.0.0-beta.16",
+    "sacn": "^4.6.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.19.0"
+  }
+}
