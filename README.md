@@ -41,9 +41,12 @@ pick a profile (RGB / HSI / RGBW / 16-bit / CT / dimmer), done.
 | `drgb`    | 4        | Dimmer, R, G, B                                     |
 | `rgbw`    | 4        | R, G, B, White                                      |
 | `hsik`    | 4        | Hue, Saturation, Intensity, Kelvin                  |
+| `drgbw`   | 5        | Dimmer, R, G, B, White                              |
 | `rgbcw`   | 5        | R, G, B, Cool White, Warm White                     |
 | `hsi16`   | 6        | H_hi, H_lo, S_hi, S_lo, I_hi, I_lo (16-bit each)    |
+| `rgbw16`  | 8        | R, G, B, W — each 16-bit (HI then LO)               |
 | `hsi16k`  | 8        | H, S, I, K — each 16-bit (HI then LO)               |
+| `drgbw16` | 10       | Dim, R, G, B, W — each 16-bit (HI then LO)          |
 
 ## Requirements
 

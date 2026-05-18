@@ -1,7 +1,7 @@
 // DMX channel → canonical HSBK { hue: 0-360, saturation: 0-100, brightness: 0-100, kelvin: 2500-9000 }
 
-function rgbToHsv(r, g, b) {
-  r /= 255; g /= 255; b /= 255;
+function rgbToHsv(r, g, b, maxIn = 255) {
+  r /= maxIn; g /= maxIn; b /= maxIn;
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const d = max - min;
@@ -17,6 +17,8 @@ function rgbToHsv(r, g, b) {
   const v = max * 100;
   return { h, s, v };
 }
+
+const u16 = (hi, lo) => (hi << 8) | lo;
 
 const KELVIN_MIN = 2500;
 const KELVIN_MAX = 9000;
@@ -58,6 +60,17 @@ const MODES = {
       const colorBright = v;
       const desat = Math.max(0, s * (1 - wn));
       const bright = Math.max(colorBright, wn * 100);
+      return { hue: h, saturation: desat, brightness: bright, kelvin: 3000 };
+    },
+  },
+  drgbw: {
+    label: 'Dimmer + RGBW (5ch: Dim, R, G, B, W)',
+    channels: 5,
+    convert: ([d, r, g, b, w]) => {
+      const { h, s, v } = rgbToHsv(r, g, b);
+      const wn = w / 255;
+      const desat = Math.max(0, s * (1 - wn));
+      const bright = Math.max(v, wn * 100) * (d / 255);
       return { hue: h, saturation: desat, brightness: bright, kelvin: 3000 };
     },
   },
@@ -119,6 +132,29 @@ const MODES = {
       brightness: (((i1 << 8) | i2) / 65535) * 100,
       kelvin: kelvinFrom16(k1, k2),
     }),
+  },
+  rgbw16: {
+    label: 'RGBW 16-bit (8ch: R, G, B, W — each 16-bit, HI then LO)',
+    channels: 8,
+    convert: ([r1, r2, g1, g2, b1, b2, w1, w2]) => {
+      const { h, s, v } = rgbToHsv(u16(r1, r2), u16(g1, g2), u16(b1, b2), 65535);
+      const wn = u16(w1, w2) / 65535;
+      const desat = Math.max(0, s * (1 - wn));
+      const bright = Math.max(v, wn * 100);
+      return { hue: h, saturation: desat, brightness: bright, kelvin: 3000 };
+    },
+  },
+  drgbw16: {
+    label: 'Dimmer + RGBW 16-bit (10ch: Dim, R, G, B, W — each 16-bit, HI then LO)',
+    channels: 10,
+    convert: ([d1, d2, r1, r2, g1, g2, b1, b2, w1, w2]) => {
+      const dn = u16(d1, d2) / 65535;
+      const { h, s, v } = rgbToHsv(u16(r1, r2), u16(g1, g2), u16(b1, b2), 65535);
+      const wn = u16(w1, w2) / 65535;
+      const desat = Math.max(0, s * (1 - wn));
+      const bright = Math.max(v, wn * 100) * dn;
+      return { hue: h, saturation: desat, brightness: bright, kelvin: 3000 };
+    },
   },
   ct: {
     label: 'CT (2ch: Kelvin, Intensity)',
